@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing & IA · Conecta, Crea, Emprende y Escala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --ink:        #1a0d2e;
+      --plum:       #4a1d6e;
+      --violet:     #7c3aed;
+      --lavender:   #a78bfa;
+      --mist:       #ede9fe;
+      --blush:      #fdf4ff;
+      --gold:       #e8b86d;
+      --white:      #ffffff;
+      --card-bg:    rgba(255,255,255,0.82);
+      --shadow-sm:  0 2px 12px rgba(124,58,237,.10);
+      --shadow-md:  0 8px 32px rgba(74,29,110,.16);
+      --shadow-lg:  0 20px 60px rgba(74,29,110,.22);
+      --radius:     18px;
+      --radius-sm:  10px;
+      --transition: .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blush);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       NOISE TEXTURE OVERLAY
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       HERO / HEADER
+    ============================================================ */
+    header {
+      position: relative;
+      background: linear-gradient(135deg, #1a0d2e 0%, #4a1d6e 45%, #7c3aed 100%);
+      padding: 80px 24px 100px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    header::before,
+    header::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    header::before {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(167,139,250,.25) 0%, transparent 70%);
+      top: -160px; left: -120px;
+      animation: float 8s ease-in-out infinite;
+    }
+    header::after {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(232,184,109,.18) 0%, transparent 70%);
+      bottom: -100px; right: -80px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-20px) scale(1.04); }
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(232,184,109,.22);
+      border: 1px solid rgba(232,184,109,.5);
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .7s both;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      color: var(--white);
+      line-height: 1.15;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .8s .1s both;
+    }
+
+    header h1 em {
+      color: var(--lavender);
+      font-style: italic;
+    }
+
+    header .subtitle {
+      margin-top: 14px;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,.75);
+      font-weight: 300;
+      letter-spacing: .06em;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .8s .2s both;
+    }
+
+    header p.desc {
+      margin-top: 28px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      color: rgba(255,255,255,.8);
+      font-size: 1.05rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .8s .3s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* wave divider */
+    .wave {
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 100%; height: 60px;
+    }
+
+    /* ============================================================
+       PILLARS SECTION
+    ============================================================ */
+    .pillars {
+      max-width: 1100px;
+      margin: 64px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .pillar-card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(167,139,250,.3);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: fadeUp .6s both;
+    }
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+    .pillar-card:nth-child(1) { animation-delay: .1s; }
+    .pillar-card:nth-child(2) { animation-delay: .2s; }
+    .pillar-card:nth-child(3) { animation-delay: .3s; }
+    .pillar-card:nth-child(4) { animation-delay: .4s; }
+
+    .pillar-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--plum);
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: .9rem;
+      color: #5a4a72;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       FILTERS
+    ============================================================ */
+    .filters-wrap {
+      max-width: 1100px;
+      margin: 60px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .filters-wrap h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--plum);
+      margin-bottom: 10px;
+    }
+
+    .filters-wrap p.sub {
+      color: #6b5b85;
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 2px solid var(--lavender);
+      color: var(--plum);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      letter-spacing: .03em;
+    }
+    .filter-btn:hover {
+      background: var(--mist);
+      border-color: var(--violet);
+    }
+    .filter-btn.active {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(124,58,237,.35);
+    }
+
+    /* ============================================================
+       PROMPTS GRID
+    ============================================================ */
+    .prompts-grid {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 24px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    /* ============================================================
+       PROMPT CARD
+    ============================================================ */
+    .prompt-card {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(167,139,250,.25);
+      border-radius: var(--radius);
+      padding: 26px 22px 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+      animation: fadeUp .5s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prompt-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .prompt-card[data-cat="conecta"]::before { background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+    .prompt-card[data-cat="crea"]::before    { background: linear-gradient(90deg, #e8b86d, #f472b6); }
+    .prompt-card[data-cat="emprende"]::before{ background: linear-gradient(90deg, #34d399, #059669); }
+    .prompt-card[data-cat="escala"]::before  { background: linear-gradient(90deg, #38bdf8, #6366f1); }
+
+    .prompt-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .prompt-card.hidden {
+      display: none;
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    [data-cat="conecta"] .card-tag { background: #ede9fe; color: #6d28d9; }
+    [data-cat="crea"] .card-tag    { background: #fef3c7; color: #b45309; }
+    [data-cat="emprende"] .card-tag{ background: #d1fae5; color: #047857; }
+    [data-cat="escala"] .card-tag  { background: #e0f2fe; color: #0369a1; }
+
+    .prompt-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .prompt-use {
+      font-size: .85rem;
+      color: #6b5b85;
+      font-style: italic;
+      border-left: 3px solid var(--lavender);
+      padding-left: 10px;
+    }
+
+    .prompt-text {
+      background: #f5f0ff;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: .84rem;
+      color: #3d2960;
+      line-height: 1.6;
+      flex: 1;
+      max-height: 180px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--lavender) transparent;
+    }
+
+    .prompt-text::-webkit-scrollbar { width: 4px; }
+    .prompt-text::-webkit-scrollbar-thumb { background: var(--lavender); border-radius: 4px; }
+
+    .card-note {
+      font-size: .75rem;
+      color: #9d8cb5;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      background: var(--violet);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .copy-btn:hover { background: var(--plum); box-shadow: 0 4px 16px rgba(124,58,237,.4); }
+    .copy-btn.copied {
+      background: #059669;
+      box-shadow: 0 4px 16px rgba(5,150,105,.4);
+    }
+
+    /* ============================================================
+       QUOTE BANNER
+    ============================================================ */
+    .quote-banner {
+      background: linear-gradient(135deg, #4a1d6e, #7c3aed);
+      margin: 20px 24px 60px;
+      border-radius: var(--radius);
+      padding: 50px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .quote-banner::before {
+      content: '"';
+      position: absolute;
+      top: -20px; left: 20px;
+      font-size: 14rem;
+      color: rgba(255,255,255,.06);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .quote-banner blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      color: var(--white);
+      font-style: italic;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .quote-banner blockquote em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    /* ============================================================
+       HOW TO USE SECTION
+    ============================================================ */
+    .how-to {
+      max-width: 860px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+
+    .how-to h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--plum);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .how-to p.sub {
+      text-align: center;
+      color: #6b5b85;
+      margin-bottom: 40px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(167,139,250,.2);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition);
+    }
+    .step:hover { transform: translateX(6px); }
+
+    .step-num {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--violet), var(--plum));
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(124,58,237,.4);
+      flex-shrink: 0;
+    }
+
+    .step-content strong {
+      display: block;
+      color: var(--plum);
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .step-content span {
+      color: #6b5b85;
+      font-size: .9rem;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--ink);
+      text-align: center;
+      padding: 36px 24px;
+      color: rgba(255,255,255,.45);
+      font-size: .82rem;
+    }
+
+    footer span { color: var(--lavender); }
+
+    /* ============================================================
+       SECTION TITLE HELPER
+    ============================================================ */
+    .section-label {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+    .section-label .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(167,139,250,.4), transparent);
+    }
+    .section-label span {
+      color: var(--lavender);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       EMPTY STATE
+    ============================================================ */
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: #9d8cb5;
+      font-size: 1rem;
+      display: none;
+    }
+    .empty-state.visible { display: block; }
+
+    /* ============================================================
+       SCROLL TO TOP
+    ============================================================ */
+    #scrollTop {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: var(--violet);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 46px; height: 46px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #scrollTop.visible { opacity: 1; pointer-events: auto; }
+    #scrollTop:hover { background: var(--plum); transform: translateY(-3px); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 640px) {
+      .prompts-grid { grid-template-columns: 1fr; }
+      header { padding: 60px 20px 80px; }
+      .quote-banner { margin: 20px 16px 50px; padding: 36px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header>
+  <div class="header-badge">✦ Herramienta del Curso ✦</div>
+  <h1>Marketing & <em>Inteligencia Artificial</em></h1>
+  <p class="subtitle">Conecta · Crea · Emprende · Escala</p>
+  <p class="desc">
+    Bienvenida a tu biblioteca de prompts. Aquí encontrarás herramientas listas para usar con cualquier IA y transformar tu negocio desde hoy.
+  </p>
+
+  <!-- wave SVG -->
+  <svg class="wave" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 60L48 50C96 40 192 20 288 15C384 10 480 20 576 27.5C672 35 768 40 864 37.5C960 35 1056 25 1152 22.5C1248 20 1344 25 1392 27.5L1440 30V60H1392C1344 60 1248 60 1152 60C1056 60 960 60 864 60C768 60 672 60 576 60C480 60 384 60 288 60C192 60 96 60 48 60H0Z" fill="#fdf4ff"/>
+  </svg>
+</header>
+
+<!-- ============================================================
+     4 PILARES
+============================================================ -->
+<section class="pillars" aria-label="Pilares del curso">
+  <div class="pillar-card">
+    <span class="pillar-icon">🤝</span>
+    <h3>Conecta</h3>
+    <p>Conoce a tu cliente ideal, construye comunidad y genera confianza para atraer a las personas correctas.</p>
+  </div>
+  <div class="pillar-card">
+    <span class="pillar-icon">✨</span>
+    <h3>Crea</h3>
+    <p>Genera contenido irresistible para redes, copys que venden, reels, historias y campañas con impacto.</p>
+  </div>
+  <div class="pillar-card">
+    <span class="pillar-icon">💼</span>
+    <h3>Emprende</h3>
+    <p>Organiza tu negocio, afina tu propuesta de valor, mejora tu catálogo y vende con estrategia.</p>
+  </div>
+  <div class="pillar-card">
+    <span class="pillar-icon">🚀</span>
+    <h3>Escala</h3>
+    <p>Vende más, automatiza procesos, mide resultados y usa la IA para crecer de forma sostenida.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     FILTROS
+============================================================ -->
+<section class="filters-wrap" id="biblioteca">
+  <h2>Biblioteca de Prompts</h2>
+  <p class="sub">Filtra por pilar y copia el prompt que necesitas ahora mismo.</p>
+  <div class="filters" role="group" aria-label="Filtrar prompts">
+    <button class="filter-btn active" data-filter="all">✦ Todos</button>
+    <button class="filter-btn" data-filter="conecta">🤝 Conecta</button>
+    <button class="filter-btn" data-filter="crea">✨ Crea</button>
+    <button class="filter-btn" data-filter="emprende">💼 Emprende</button>
+    <button class="filter-btn" data-filter="escala">🚀 Escala</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROMPTS GRID
+============================================================ -->
+<main class="prompts-grid" id="promptsGrid" aria-label="Tarjetas de prompts">
+
+  <!-- CONECTA 1 -->
+  <article class="prompt-card" data-cat="conecta">
+    <span class="card-tag">🤝 Conecta</span>
+    <h4>Define a tu cliente ideal</h4>
+    <p class="prompt-use">Sirve para: entender exactamente a quién le vendes y cómo hablarle.</p>
+    <div class="prompt-text">
+Actúa como experta en marketing para pequeños negocios. Quiero definir a mi cliente ideal para mi negocio de [tipo de negocio]. Ayúdame a crear un perfil detallado que incluya: edad, género, ocupación, ingresos aproximados, lugar donde vive, qué problemas tiene relacionados con lo que yo vendo, qué desea lograr, qué le da miedo, dónde pasa tiempo en internet y cómo toma decisiones de compra. Mi negocio se llama [nombre] y vendo [productos o servicios].
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CONECTA 2 -->
+  <article class="prompt-card" data-cat="conecta">
+    <span class="card-tag">🤝 Conecta</span>
+    <h4>Mensaje para atraer clientes</h4>
+    <p class="prompt-use">Sirve para: redactar un mensaje claro que llame la atención de tu cliente ideal.</p>
+    <div class="prompt-text">
+Soy dueña de [tipo de negocio] llamado [nombre]. Mi cliente ideal es [descripción breve]. Escríbeme 3 versiones de un mensaje de atracción para redes sociales que explique claramente qué problema resuelvo, a quién le hablo y por qué deben elegirme a mí. Que sean directos, cálidos y que inviten a la acción. Máximo 80 palabras cada uno.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CONECTA 3 -->
+  <article class="prompt-card" data-cat="conecta">
+    <span class="card-tag">🤝 Conecta</span>
+    <h4>Respuestas a dudas frecuentes</h4>
+    <p class="prompt-use">Sirve para: preparar respuestas rápidas y profesionales a las preguntas más comunes.</p>
+    <div class="prompt-text">
+Mi negocio se llama [nombre] y vendo [productos o servicios]. Ayúdame a identificar las 8 preguntas más frecuentes que me hacen mis clientes antes de comprar y redacta una respuesta clara, amable y convincente para cada una. Las respuestas deben eliminar objeciones y generar confianza. Usa un tono [cálido / profesional / divertido].
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CONECTA 4 -->
+  <article class="prompt-card" data-cat="conecta">
+    <span class="card-tag">🤝 Conecta</span>
+    <h4>Estrategia para crear comunidad</h4>
+    <p class="prompt-use">Sirve para: construir una comunidad fiel alrededor de tu negocio en redes.</p>
+    <div class="prompt-text">
+Soy emprendedora, tengo un negocio de [tipo de negocio]. Quiero crear una comunidad de clientes leales en [Instagram / Facebook / WhatsApp]. Dame una estrategia de 30 días con acciones concretas para conectar con mi audiencia, generar conversación, dar valor y que las personas sientan que forman parte de algo especial. Incluye ideas de dinámicas, preguntas para publicaciones y contenido de comunidad.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CONECTA 5 -->
+  <article class="prompt-card" data-cat="conecta">
+    <span class="card-tag">🤝 Conecta</span>
+    <h4>Mejora tu biografía de Instagram o Facebook</h4>
+    <p class="prompt-use">Sirve para: tener un perfil que atraiga, convenza y convierta visitas en clientes.</p>
+    <div class="prompt-text">
+Actúa como experta en personal branding para emprendedoras. Mi negocio se llama [nombre], soy [qué haces], ayudo a [a quién], ofrezco [qué beneficio]. Reescribe mi biografía de [Instagram / Facebook] en máximo 150 caracteres, usando un tono [profesional / cálido / creativo]. Incluye emojis si es necesario, una propuesta de valor clara y una llamada a la acción.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CONECTA 6 -->
+  <article class="prompt-card" data-cat="conecta">
+    <span class="card-tag">🤝 Conecta</span>
+    <h4>Mensajes de bienvenida para WhatsApp</h4>
+    <p class="prompt-use">Sirve para: dar una primera impresión increíble y guiar al cliente desde el primer mensaje.</p>
+    <div class="prompt-text">
+Soy dueña de [tipo de negocio] llamado [nombre]. Ayúdame a crear 3 mensajes de bienvenida para WhatsApp Business que: saluden de forma cálida y profesional, expliquen brevemente qué ofrezco, pregunten en qué puedo ayudar y den un paso claro de acción. Que sean cortos, amigables y diferentes entre sí. Uno formal, uno casual y uno con un toque de humor.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CREA 1 -->
+  <article class="prompt-card" data-cat="crea">
+    <span class="card-tag">✨ Crea</span>
+    <h4>Ideas de publicaciones para la semana</h4>
+    <p class="prompt-use">Sirve para: nunca quedarte sin ideas de contenido y planificar con anticipación.</p>
+    <div class="prompt-text">
+Soy emprendedora, tengo un negocio de [tipo de negocio] llamado [nombre]. Mi público objetivo son [descripción del cliente ideal]. Dame 10 ideas de publicaciones para esta semana en [Instagram / Facebook]. Que mezclen: contenido educativo, contenido de ventas, contenido de entretenimiento y contenido de confianza. Para cada idea indica el formato (imagen, carrusel, video, historia) y el objetivo de la publicación.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CREA 2 -->
+  <article class="prompt-card" data-cat="crea">
+    <span class="card-tag">✨ Crea</span>
+    <h4>Calendario de contenido mensual</h4>
+    <p class="prompt-use">Sirve para: organizar tu contenido de todo el mes en minutos.</p>
+    <div class="prompt-text">
+Actúa como estratega de contenido para redes sociales. Ayúdame a crear un calendario de contenido para el mes de [mes] para mi negocio de [tipo de negocio] llamado [nombre]. Publico [cantidad] veces por semana en [redes sociales]. El calendario debe incluir: fecha, tipo de contenido (educativo, venta, testimonios, entretenimiento), tema específico, formato sugerido y hashtags relevantes. Adapta el contenido a una emprendedora latina.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CREA 3 -->
+  <article class="prompt-card" data-cat="crea">
+    <span class="card-tag">✨ Crea</span>
+    <h4>Guion para Reel o TikTok</h4>
+    <p class="prompt-use">Sirve para: grabar videos con estructura clara que enganchen desde el primer segundo.</p>
+    <div class="prompt-text">
+Soy emprendedora y tengo un negocio de [tipo de negocio]. Quiero grabar un reel de [30 / 60] segundos sobre el tema: [tema del reel]. El objetivo es [vender / educar / conectar / entretener]. Escríbeme un guion completo que incluya: gancho de apertura (primeros 3 segundos), desarrollo del mensaje, llamada a la acción al final. Usa un tono [energético / cálido / divertido / profesional].
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CREA 4 -->
+  <article class="prompt-card" data-cat="crea">
+    <span class="card-tag">✨ Crea</span>
+    <h4>Copy persuasivo para vender</h4>
+    <p class="prompt-use">Sirve para: redactar textos que convencen y llevan al cliente a comprar.</p>
+    <div class="prompt-text">
+Actúa como experta en copywriting. Quiero vender [producto o servicio] a [cliente ideal]. El precio es [precio]. El principal problema que resuelve es [problema]. El beneficio más grande que ofrece es [beneficio]. Escríbeme un copy persuasivo para publicación de venta en redes sociales usando la fórmula AIDA (Atención, Interés, Deseo, Acción). Incluye emojis y cierra con una CTA potente.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CREA 5 -->
+  <article class="prompt-card" data-cat="crea">
+    <span class="card-tag">✨ Crea</span>
+    <h4>Ideas para Historias de Instagram</h4>
+    <p class="prompt-use">Sirve para: crear historias dinámicas que mantengan activa tu audiencia cada día.</p>
+    <div class="prompt-text">
+Tengo un negocio de [tipo de negocio]. Dame 15 ideas de historias de Instagram para los próximos 5 días (3 ideas por día). Que mezclen: preguntas interactivas, encuestas, tips útiles, detrás de cámaras, testimonio de cliente, producto del día y una historia de ventas. Incluye el texto que pondría en cada historia y el tipo de sticker o elemento interactivo que podría usar.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- CREA 6 -->
+  <article class="prompt-card" data-cat="crea">
+    <span class="card-tag">✨ Crea</span>
+    <h4>Diseño de campaña para redes sociales</h4>
+    <p class="prompt-use">Sirve para: lanzar una campaña completa y coordinada en todas tus redes.</p>
+    <div class="prompt-text">
+Ayúdame a diseñar una campaña de redes sociales para [objetivo: lanzar producto / temporada alta / descuento / aniversario]. Mi negocio es [tipo de negocio] llamado [nombre]. La campaña durará [X días]. Dame: nombre creativo de la campaña, hashtag único, plan de contenidos día a día, ideas de historias, publicaciones y el mensaje principal de la campaña. Incluye una estrategia para cerrar ventas al final.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- EMPRENDE 1 -->
+  <article class="prompt-card" data-cat="emprende">
+    <span class="card-tag">💼 Emprende</span>
+    <h4>Crea tu propuesta de valor</h4>
+    <p class="prompt-use">Sirve para: definir qué te hace única y por qué los clientes deben elegirte a ti.</p>
+    <div class="prompt-text">
+Soy emprendedora y tengo un negocio de [tipo de negocio] llamado [nombre]. Ayúdame a construir mi propuesta de valor única usando esta estructura: ¿A quién ayudo? ¿Qué problema resuelvo? ¿Cómo lo resuelvo de forma diferente a la competencia? ¿Qué resultado obtiene el cliente? ¿Por qué confiar en mí? Al final, redacta mi propuesta de valor en 2-3 oraciones poderosas listas para usar en mi perfil, página web o presentaciones.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- EMPRENDE 2 -->
+  <article class="prompt-card" data-cat="emprende">
+    <span class="card-tag">💼 Emprende</span>
+    <h4>Mejora la descripción de tus productos</h4>
+    <p class="prompt-use">Sirve para: hacer que tus productos suenen irresistibles y se vendan solos.</p>
+    <div class="prompt-text">
+Tengo un negocio de [tipo de negocio]. Quiero mejorar la descripción de mi producto/servicio llamado [nombre del producto]. Actualmente la descripción dice: "[descripción actual]". Reescribe la descripción enfocándote en los beneficios emocionales y prácticos, no solo en las características. Usa un tono [elegante / cercano / emocionante]. La descripción debe hacer que el cliente imagine cómo se sentirá al tenerlo/usarlo.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- EMPRENDE 3 -->
+  <article class="prompt-card" data-cat="emprende">
+    <span class="card-tag">💼 Emprende</span>
+    <h4>Crea promociones que venden</h4>
+    <p class="prompt-use">Sirve para: diseñar ofertas atractivas que generen urgencia y aumenten ventas.</p>
+    <div class="prompt-text">
+Soy dueña de [tipo de negocio]. Quiero crear una promoción especial para [ocasión o temporada]. Mis productos principales son [lista de productos/servicios]. Mi precio habitual es [precio]. Ayúdame a diseñar 3 tipos de promoción diferentes: una de descuento, una de producto adicional gratis y una por combo. Para cada una indica: nombre de la promoción, duración, mecánica clara y el texto para publicarla en redes.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- EMPRENDE 4 -->
+  <article class="prompt-card" data-cat="emprende">
+    <span class="card-tag">💼 Emprende</span>
+    <h4>Organiza tu catálogo de productos</h4>
+    <p class="prompt-use">Sirve para: presentar tus productos de forma clara, ordenada y atractiva.</p>
+    <div class="prompt-text">
+Tengo un negocio de [tipo de negocio] y quiero organizar mejor mi catálogo. Mis productos/servicios son: [lista tus productos]. Ayúdame a: agruparlos por categorías lógicas, crear un nombre atractivo para cada categoría, sugerir un orden de presentación estratégico (del más económico al premium o viceversa), y redactar una descripción corta y llamativa para cada categoría. El catálogo será para [WhatsApp / redes sociales / PDF].
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- EMPRENDE 5 -->
+  <article class="prompt-card" data-cat="emprende">
+    <span class="card-tag">💼 Emprende</span>
+    <h4>Mensajes para atención al cliente</h4>
+    <p class="prompt-use">Sirve para: responder quejas, dudas y situaciones difíciles de forma profesional.</p>
+    <div class="prompt-text">
+Soy emprendedora con un negocio de [tipo de negocio]. Ayúdame a redactar respuestas profesionales y empáticas para estas 5 situaciones de atención al cliente: 1) El pedido llegó tarde. 2) El cliente dice que el producto no era lo que esperaba. 3) El cliente pide descuento adicional. 4) El cliente dejó una reseña negativa en redes. 5) El cliente pregunta si puedo entregarle más rápido. Usa un tono cálido, resolutivo y que cuide la relación con el cliente.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- EMPRENDE 6 -->
+  <article class="prompt-card" data-cat="emprende">
+    <span class="card-tag">💼 Emprende</span>
+    <h4>Estrategia para vender por WhatsApp</h4>
+    <p class="prompt-use">Sirve para: convertir tu WhatsApp en un canal de ventas efectivo y profesional.</p>
+    <div class="prompt-text">
+Tengo un negocio de [tipo de negocio] y quiero vender más por WhatsApp. Dame una estrategia completa que incluya: cómo organizar mis contactos, qué tipo de mensajes enviar cada semana, cómo hacer seguimiento sin ser invasiva, cómo presentar mis productos, cómo cerrar una venta por chat y cómo usar los estados de WhatsApp para generar interés. Incluye ejemplos de mensajes listos para usar.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- ESCALA 1 -->
+  <article class="prompt-card" data-cat="escala">
+    <span class="card-tag">🚀 Escala</span>
+    <h4>Plan para vender más este mes</h4>
+    <p class="prompt-use">Sirve para: tener un plan claro y accionable para aumentar tus ventas de inmediato.</p>
+    <div class="prompt-text">
+Soy emprendedora con un negocio de [tipo de negocio] llamado [nombre]. Actualmente vendo [cantidad o descripción de ventas actuales]. Mi meta para este mes es [meta de ventas o ingresos]. Crea un plan de acción de 30 días para alcanzar mi meta que incluya: acciones de marketing semanales, estrategias de venta directa, ideas para generar más pedidos, y cómo aprovechar la IA para ahorrar tiempo. Que sea realista para una emprendedora que trabaja sola o con poco equipo.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- ESCALA 2 -->
+  <article class="prompt-card" data-cat="escala">
+    <span class="card-tag">🚀 Escala</span>
+    <h4>Automatiza respuestas frecuentes</h4>
+    <p class="prompt-use">Sirve para: ahorrar tiempo creando mensajes automáticos para las preguntas más comunes.</p>
+    <div class="prompt-text">
+Tengo un negocio de [tipo de negocio]. Quiero automatizar las respuestas más comunes en [WhatsApp Business / Instagram / Facebook]. Las preguntas que más recibo son: [escribe tus 5 preguntas más frecuentes]. Redacta un mensaje automático para cada pregunta que sea: amable, informativo, corto y que incluya una invitación a comprar o a seguir conversando. También dame una plantilla de mensaje de ausencia fuera de horario laboral.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- ESCALA 3 -->
+  <article class="prompt-card" data-cat="escala">
+    <span class="card-tag">🚀 Escala</span>
+    <h4>Analiza tus resultados en redes</h4>
+    <p class="prompt-use">Sirve para: entender qué funciona y qué no para tomar mejores decisiones.</p>
+    <div class="prompt-text">
+Actúa como analista de redes sociales. Tengo un negocio de [tipo de negocio] en [Instagram / Facebook]. Estos son mis datos del último mes: seguidores [número], publicaciones realizadas [número], alcance promedio [número], interacciones promedio [número], publicación con más éxito [descripción]. Analiza estos datos, dime qué tipo de contenido está funcionando mejor, qué debo mejorar y dame 5 recomendaciones concretas para el próximo mes.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- ESCALA 4 -->
+  <article class="prompt-card" data-cat="escala">
+    <span class="card-tag">🚀 Escala</span>
+    <h4>Crea un embudo simple de ventas</h4>
+    <p class="prompt-use">Sirve para: guiar a tus seguidores paso a paso hasta que se conviertan en clientes.</p>
+    <div class="prompt-text">
+Soy emprendedora con un negocio de [tipo de negocio]. No tengo tienda en línea, solo redes sociales y WhatsApp. Ayúdame a crear un embudo de ventas sencillo que incluya: cómo atraer personas nuevas a mi perfil, cómo convertir seguidores en prospectos, cómo presentar mis productos, cómo hacer seguimiento y cómo cerrar la venta. Incluye los mensajes o publicaciones que usaría en cada etapa y cuánto tiempo dedicar a cada una.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- ESCALA 5 -->
+  <article class="prompt-card" data-cat="escala">
+    <span class="card-tag">🚀 Escala</span>
+    <h4>Mejora tus anuncios pagados</h4>
+    <p class="prompt-use">Sirve para: crear anuncios más efectivos que atraigan más clientes con menos presupuesto.</p>
+    <div class="prompt-text">
+Quiero mejorar mis anuncios en [Facebook Ads / Instagram Ads] para mi negocio de [tipo de negocio]. Mi presupuesto es de [cantidad] por semana. Mi público objetivo es [descripción]. El producto que quiero anunciar es [producto o servicio] con precio de [precio]. Ayúdame a: elegir el objetivo de campaña correcto, redactar el texto del anuncio (título, descripción y CTA), sugerir qué imagen o video usar y cómo segmentar correctamente a mi audiencia.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- ESCALA 6 -->
+  <article class="prompt-card" data-cat="escala">
+    <span class="card-tag">🚀 Escala</span>
+    <h4>Estrategia mensual de crecimiento</h4>
+    <p class="prompt-use">Sirve para: tener un plan maestro cada mes para crecer de forma constante y sostenida.</p>
+    <div class="prompt-text">
+Actúa como consultora de negocios digitales para emprendedoras. Tengo un negocio de [tipo de negocio] llamado [nombre]. Llevo [tiempo] en el mercado. Mis retos actuales son [descripción de retos]. Mis fortalezas son [descripción]. Quiero crecer en [área: ventas / seguidores / clientes nuevos / reconocimiento de marca]. Diseña mi estrategia de crecimiento para el próximo mes con: objetivos específicos, acciones semanales, herramientas de IA que puedo usar y cómo medir si estoy avanzando.
+    </div>
+    <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
+    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+  </article>
+
+  <!-- Estado vacío -->
+  <div class="empty-state" id="emptyState">
+    No se encontraron prompts en esta categoría.
+  </div>
+</main>
+
+<!-- ============================================================
+     QUOTE BANNER
+============================================================ -->
+<div class="quote-banner">
+  <blockquote>
+    "La inteligencia artificial no reemplaza tu creatividad: <em>la potencia</em>."
+  </blockquote>
+</div>
+
+<!-- ============================================================
+     CÓMO USAR
+============================================================ -->
+<section class="how-to">
+  <div class="section-label">
+    <div class="line"></div>
+    <span>Guía rápida</span>
+    <div class="line"></div>
+  </div>
+  <h2>Cómo usar estos prompts</h2>
+  <p class="sub">Cinco pasos simples para transformar tu negocio con IA.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Copia el prompt</strong>
+        <span>Haz clic en el botón "Copiar prompt" de la tarjeta que necesitas.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Cambia los datos por los de tu negocio</strong>
+        <span>Sustituye todo lo que está entre corchetes [ ] con información real de tu empresa, producto o cliente.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Pega el prompt en tu IA favorita</strong>
+        <span>Puedes usar ChatGPT, Claude, Gemini, Copilot u otra herramienta de inteligencia artificial.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <strong>Revisa, ajusta y personaliza el resultado</strong>
+        <span>La IA te dará una base excelente. Añade tu voz, tu estilo y los detalles únicos de tu negocio.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <strong>Aplica la estrategia en tus redes o ventas</strong>
+        <span>Publica, conecta con tus clientes y mide los resultados para seguir mejorando.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <p>Hecho con 💜 para emprendedoras que quieren <span>crecer con inteligencia</span>.</p>
+  <p style="margin-top:8px;">Curso: Marketing & Inteligencia Artificial · Conecta, Crea, Emprende y Escala</p>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scrollTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ── Filtro de prompts ── */
+  const filterBtns  = document.querySelectorAll('.filter-btn');
+  const promptCards = document.querySelectorAll('.prompt-card');
+  const emptyState  = document.getElementById('emptyState');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Actualizar botón activo
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.dataset.filter;
+      let visible = 0;
+
+      promptCards.forEach(card => {
+        const match = filter === 'all' || card.dataset.cat === filter;
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+
+      emptyState.classList.toggle('visible', visible === 0);
+    });
+  });
+
+  /* ── Copiar prompt ── */
+  function copyPrompt(btn) {
+    const promptText = btn.closest('.prompt-card').querySelector('.prompt-text').innerText.trim();
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(promptText).then(() => showCopied(btn));
+    } else {
+      // Fallback para móviles que no soporten clipboard API
+      const ta = document.createElement('textarea');
+      ta.value = promptText;
+      ta.style.position = 'fixed';
+      ta.style.opacity  = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showCopied(btn);
+    }
+  }
+
+  function showCopied(btn) {
+    btn.classList.add('copied');
+    btn.textContent = '✅ ¡Copiado!';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '📋 Copiar prompt';
+    }, 2200);
+  }
+
+  /* ── Scroll to top ── */
+  const scrollTopBtn = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ── Animación de tarjetas al hacer scroll (Intersection Observer) ── */
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -30px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Aplicar a todas las tarjetas y pasos
+  document.querySelectorAll('.prompt-card, .step, .pillar-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = `opacity .5s ease ${i * 0.05}s, transform .5s ease ${i * 0.05}s, box-shadow .35s ease, border-color .35s ease`;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
