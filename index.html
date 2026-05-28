@@ -320,9 +320,9 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: .82rem;
+      font-size: .9rem;
       font-weight: 700;
-      letter-spacing: .08em;
+      letter-spacing: .06em;
       text-transform: uppercase;
       padding: 5px 14px;
       border-radius: 999px;
@@ -336,13 +336,13 @@
 
     .prompt-card h4 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       color: var(--ink);
       line-height: 1.3;
     }
 
     .prompt-use {
-      font-size: .95rem;
+      font-size: 1rem;
       color: #6b5b85;
       font-style: italic;
       border-left: 3px solid var(--lavender);
@@ -353,11 +353,11 @@
       background: #f5f0ff;
       border-radius: var(--radius-sm);
       padding: 14px 16px;
-      font-size: .95rem;
+      font-size: 1.05rem;
       color: #3d2960;
-      line-height: 1.7;
+      line-height: 1.75;
       flex: 1;
-      max-height: 200px;
+      max-height: 220px;
       overflow-y: auto;
       scrollbar-width: thin;
       scrollbar-color: var(--lavender) transparent;
@@ -367,35 +367,13 @@
     .prompt-text::-webkit-scrollbar-thumb { background: var(--lavender); border-radius: 4px; }
 
     .card-note {
-      font-size: .88rem;
+      font-size: .95rem;
       color: #9d8cb5;
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    .copy-btn {
-      width: 100%;
-      background: var(--violet);
-      color: var(--white);
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 11px 16px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: .9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-    }
-    .copy-btn:hover { background: var(--plum); box-shadow: 0 4px 16px rgba(124,58,237,.4); }
-    .copy-btn.copied {
-      background: #059669;
-      box-shadow: 0 4px 16px rgba(5,150,105,.4);
-    }
 
     /* ============================================================
        QUOTE BANNER
@@ -587,6 +565,60 @@
     #scrollTop.visible { opacity: 1; pointer-events: auto; }
     #scrollTop:hover { background: var(--plum); transform: translateY(-3px); }
 
+    /* ── Acciones de tarjeta ── */
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      flex: 1;
+      background: var(--mist);
+      color: var(--plum);
+      border: 1.5px solid var(--lavender);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--lavender); color: var(--white); border-color: var(--lavender); }
+    .copy-btn.copied { background: #059669; border-color: #059669; color: white; }
+
+    .chatgpt-btn {
+      flex: 1.4;
+      background: var(--violet);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .chatgpt-btn:hover { background: var(--plum); box-shadow: 0 4px 16px rgba(124,58,237,.4); transform: translateY(-1px); }
+
+    .gpt-icon {
+      width: 16px;
+      height: 16px;
+      filter: invert(1);
+      flex-shrink: 0;
+    }
+
     /* ============================================================
        RESPONSIVE — MÓVIL
     ============================================================ */
@@ -622,7 +654,9 @@
       .prompt-use      { font-size: .95rem; }
       .prompt-text     { font-size: 1rem; line-height: 1.75; max-height: 230px; padding: 14px; }
       .card-note       { font-size: .9rem; }
-      .copy-btn        { font-size: 1rem; padding: 13px 16px; }
+      .card-actions    { flex-direction: column; gap: 10px; }
+      .copy-btn        { font-size: 1rem; padding: 13px 16px; flex: unset; }
+      .chatgpt-btn     { font-size: 1rem; padding: 13px 16px; flex: unset; }
 
       /* Quote */
       .quote-banner { margin: 20px 16px 50px; padding: 36px 20px; }
@@ -717,7 +751,10 @@
 Actúa como experta en marketing para pequeños negocios. Quiero definir a mi cliente ideal para mi negocio de [tipo de negocio]. Ayúdame a crear un perfil detallado que incluya: edad, género, ocupación, ingresos aproximados, lugar donde vive, qué problemas tiene relacionados con lo que yo vendo, qué desea lograr, qué le da miedo, dónde pasa tiempo en internet y cómo toma decisiones de compra. Mi negocio se llama [nombre] y vendo [productos o servicios].
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CONECTA 2 -->
@@ -729,7 +766,10 @@ Actúa como experta en marketing para pequeños negocios. Quiero definir a mi cl
 Soy dueña de [tipo de negocio] llamado [nombre]. Mi cliente ideal es [descripción breve]. Escríbeme 3 versiones de un mensaje de atracción para redes sociales que explique claramente qué problema resuelvo, a quién le hablo y por qué deben elegirme a mí. Que sean directos, cálidos y que inviten a la acción. Máximo 80 palabras cada uno.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CONECTA 3 -->
@@ -741,7 +781,10 @@ Soy dueña de [tipo de negocio] llamado [nombre]. Mi cliente ideal es [descripci
 Mi negocio se llama [nombre] y vendo [productos o servicios]. Ayúdame a identificar las 8 preguntas más frecuentes que me hacen mis clientes antes de comprar y redacta una respuesta clara, amable y convincente para cada una. Las respuestas deben eliminar objeciones y generar confianza. Usa un tono [cálido / profesional / divertido].
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CONECTA 4 -->
@@ -753,7 +796,10 @@ Mi negocio se llama [nombre] y vendo [productos o servicios]. Ayúdame a identif
 Soy emprendedora, tengo un negocio de [tipo de negocio]. Quiero crear una comunidad de clientes leales en [Instagram / Facebook / WhatsApp]. Dame una estrategia de 30 días con acciones concretas para conectar con mi audiencia, generar conversación, dar valor y que las personas sientan que forman parte de algo especial. Incluye ideas de dinámicas, preguntas para publicaciones y contenido de comunidad.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CONECTA 5 -->
@@ -765,7 +811,10 @@ Soy emprendedora, tengo un negocio de [tipo de negocio]. Quiero crear una comuni
 Actúa como experta en personal branding para emprendedoras. Mi negocio se llama [nombre], soy [qué haces], ayudo a [a quién], ofrezco [qué beneficio]. Reescribe mi biografía de [Instagram / Facebook] en máximo 150 caracteres, usando un tono [profesional / cálido / creativo]. Incluye emojis si es necesario, una propuesta de valor clara y una llamada a la acción.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CONECTA 6 -->
@@ -777,7 +826,10 @@ Actúa como experta en personal branding para emprendedoras. Mi negocio se llama
 Soy dueña de [tipo de negocio] llamado [nombre]. Ayúdame a crear 3 mensajes de bienvenida para WhatsApp Business que: saluden de forma cálida y profesional, expliquen brevemente qué ofrezco, pregunten en qué puedo ayudar y den un paso claro de acción. Que sean cortos, amigables y diferentes entre sí. Uno formal, uno casual y uno con un toque de humor.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CREA 1 -->
@@ -789,7 +841,10 @@ Soy dueña de [tipo de negocio] llamado [nombre]. Ayúdame a crear 3 mensajes de
 Soy emprendedora, tengo un negocio de [tipo de negocio] llamado [nombre]. Mi público objetivo son [descripción del cliente ideal]. Dame 10 ideas de publicaciones para esta semana en [Instagram / Facebook]. Que mezclen: contenido educativo, contenido de ventas, contenido de entretenimiento y contenido de confianza. Para cada idea indica el formato (imagen, carrusel, video, historia) y el objetivo de la publicación.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CREA 2 -->
@@ -801,7 +856,10 @@ Soy emprendedora, tengo un negocio de [tipo de negocio] llamado [nombre]. Mi pú
 Actúa como estratega de contenido para redes sociales. Ayúdame a crear un calendario de contenido para el mes de [mes] para mi negocio de [tipo de negocio] llamado [nombre]. Publico [cantidad] veces por semana en [redes sociales]. El calendario debe incluir: fecha, tipo de contenido (educativo, venta, testimonios, entretenimiento), tema específico, formato sugerido y hashtags relevantes. Adapta el contenido a una emprendedora latina.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CREA 3 -->
@@ -813,7 +871,10 @@ Actúa como estratega de contenido para redes sociales. Ayúdame a crear un cale
 Soy emprendedora y tengo un negocio de [tipo de negocio]. Quiero grabar un reel de [30 / 60] segundos sobre el tema: [tema del reel]. El objetivo es [vender / educar / conectar / entretener]. Escríbeme un guion completo que incluya: gancho de apertura (primeros 3 segundos), desarrollo del mensaje, llamada a la acción al final. Usa un tono [energético / cálido / divertido / profesional].
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CREA 4 -->
@@ -825,7 +886,10 @@ Soy emprendedora y tengo un negocio de [tipo de negocio]. Quiero grabar un reel 
 Actúa como experta en copywriting. Quiero vender [producto o servicio] a [cliente ideal]. El precio es [precio]. El principal problema que resuelve es [problema]. El beneficio más grande que ofrece es [beneficio]. Escríbeme un copy persuasivo para publicación de venta en redes sociales usando la fórmula AIDA (Atención, Interés, Deseo, Acción). Incluye emojis y cierra con una CTA potente.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CREA 5 -->
@@ -837,7 +901,10 @@ Actúa como experta en copywriting. Quiero vender [producto o servicio] a [clien
 Tengo un negocio de [tipo de negocio]. Dame 15 ideas de historias de Instagram para los próximos 5 días (3 ideas por día). Que mezclen: preguntas interactivas, encuestas, tips útiles, detrás de cámaras, testimonio de cliente, producto del día y una historia de ventas. Incluye el texto que pondría en cada historia y el tipo de sticker o elemento interactivo que podría usar.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- CREA 6 -->
@@ -849,7 +916,10 @@ Tengo un negocio de [tipo de negocio]. Dame 15 ideas de historias de Instagram p
 Ayúdame a diseñar una campaña de redes sociales para [objetivo: lanzar producto / temporada alta / descuento / aniversario]. Mi negocio es [tipo de negocio] llamado [nombre]. La campaña durará [X días]. Dame: nombre creativo de la campaña, hashtag único, plan de contenidos día a día, ideas de historias, publicaciones y el mensaje principal de la campaña. Incluye una estrategia para cerrar ventas al final.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- EMPRENDE 1 -->
@@ -861,7 +931,10 @@ Ayúdame a diseñar una campaña de redes sociales para [objetivo: lanzar produc
 Soy emprendedora y tengo un negocio de [tipo de negocio] llamado [nombre]. Ayúdame a construir mi propuesta de valor única usando esta estructura: ¿A quién ayudo? ¿Qué problema resuelvo? ¿Cómo lo resuelvo de forma diferente a la competencia? ¿Qué resultado obtiene el cliente? ¿Por qué confiar en mí? Al final, redacta mi propuesta de valor en 2-3 oraciones poderosas listas para usar en mi perfil, página web o presentaciones.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- EMPRENDE 2 -->
@@ -873,7 +946,10 @@ Soy emprendedora y tengo un negocio de [tipo de negocio] llamado [nombre]. Ayúd
 Tengo un negocio de [tipo de negocio]. Quiero mejorar la descripción de mi producto/servicio llamado [nombre del producto]. Actualmente la descripción dice: "[descripción actual]". Reescribe la descripción enfocándote en los beneficios emocionales y prácticos, no solo en las características. Usa un tono [elegante / cercano / emocionante]. La descripción debe hacer que el cliente imagine cómo se sentirá al tenerlo/usarlo.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- EMPRENDE 3 -->
@@ -885,7 +961,10 @@ Tengo un negocio de [tipo de negocio]. Quiero mejorar la descripción de mi prod
 Soy dueña de [tipo de negocio]. Quiero crear una promoción especial para [ocasión o temporada]. Mis productos principales son [lista de productos/servicios]. Mi precio habitual es [precio]. Ayúdame a diseñar 3 tipos de promoción diferentes: una de descuento, una de producto adicional gratis y una por combo. Para cada una indica: nombre de la promoción, duración, mecánica clara y el texto para publicarla en redes.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- EMPRENDE 4 -->
@@ -897,7 +976,10 @@ Soy dueña de [tipo de negocio]. Quiero crear una promoción especial para [ocas
 Tengo un negocio de [tipo de negocio] y quiero organizar mejor mi catálogo. Mis productos/servicios son: [lista tus productos]. Ayúdame a: agruparlos por categorías lógicas, crear un nombre atractivo para cada categoría, sugerir un orden de presentación estratégico (del más económico al premium o viceversa), y redactar una descripción corta y llamativa para cada categoría. El catálogo será para [WhatsApp / redes sociales / PDF].
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- EMPRENDE 5 -->
@@ -909,7 +991,10 @@ Tengo un negocio de [tipo de negocio] y quiero organizar mejor mi catálogo. Mis
 Soy emprendedora con un negocio de [tipo de negocio]. Ayúdame a redactar respuestas profesionales y empáticas para estas 5 situaciones de atención al cliente: 1) El pedido llegó tarde. 2) El cliente dice que el producto no era lo que esperaba. 3) El cliente pide descuento adicional. 4) El cliente dejó una reseña negativa en redes. 5) El cliente pregunta si puedo entregarle más rápido. Usa un tono cálido, resolutivo y que cuide la relación con el cliente.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- EMPRENDE 6 -->
@@ -921,7 +1006,10 @@ Soy emprendedora con un negocio de [tipo de negocio]. Ayúdame a redactar respue
 Tengo un negocio de [tipo de negocio] y quiero vender más por WhatsApp. Dame una estrategia completa que incluya: cómo organizar mis contactos, qué tipo de mensajes enviar cada semana, cómo hacer seguimiento sin ser invasiva, cómo presentar mis productos, cómo cerrar una venta por chat y cómo usar los estados de WhatsApp para generar interés. Incluye ejemplos de mensajes listos para usar.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- ESCALA 1 -->
@@ -933,7 +1021,10 @@ Tengo un negocio de [tipo de negocio] y quiero vender más por WhatsApp. Dame un
 Soy emprendedora con un negocio de [tipo de negocio] llamado [nombre]. Actualmente vendo [cantidad o descripción de ventas actuales]. Mi meta para este mes es [meta de ventas o ingresos]. Crea un plan de acción de 30 días para alcanzar mi meta que incluya: acciones de marketing semanales, estrategias de venta directa, ideas para generar más pedidos, y cómo aprovechar la IA para ahorrar tiempo. Que sea realista para una emprendedora que trabaja sola o con poco equipo.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- ESCALA 2 -->
@@ -945,7 +1036,10 @@ Soy emprendedora con un negocio de [tipo de negocio] llamado [nombre]. Actualmen
 Tengo un negocio de [tipo de negocio]. Quiero automatizar las respuestas más comunes en [WhatsApp Business / Instagram / Facebook]. Las preguntas que más recibo son: [escribe tus 5 preguntas más frecuentes]. Redacta un mensaje automático para cada pregunta que sea: amable, informativo, corto y que incluya una invitación a comprar o a seguir conversando. También dame una plantilla de mensaje de ausencia fuera de horario laboral.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- ESCALA 3 -->
@@ -957,7 +1051,10 @@ Tengo un negocio de [tipo de negocio]. Quiero automatizar las respuestas más co
 Actúa como analista de redes sociales. Tengo un negocio de [tipo de negocio] en [Instagram / Facebook]. Estos son mis datos del último mes: seguidores [número], publicaciones realizadas [número], alcance promedio [número], interacciones promedio [número], publicación con más éxito [descripción]. Analiza estos datos, dime qué tipo de contenido está funcionando mejor, qué debo mejorar y dame 5 recomendaciones concretas para el próximo mes.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- ESCALA 4 -->
@@ -969,7 +1066,10 @@ Actúa como analista de redes sociales. Tengo un negocio de [tipo de negocio] en
 Soy emprendedora con un negocio de [tipo de negocio]. No tengo tienda en línea, solo redes sociales y WhatsApp. Ayúdame a crear un embudo de ventas sencillo que incluya: cómo atraer personas nuevas a mi perfil, cómo convertir seguidores en prospectos, cómo presentar mis productos, cómo hacer seguimiento y cómo cerrar la venta. Incluye los mensajes o publicaciones que usaría en cada etapa y cuánto tiempo dedicar a cada una.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- ESCALA 5 -->
@@ -981,7 +1081,10 @@ Soy emprendedora con un negocio de [tipo de negocio]. No tengo tienda en línea,
 Quiero mejorar mis anuncios en [Facebook Ads / Instagram Ads] para mi negocio de [tipo de negocio]. Mi presupuesto es de [cantidad] por semana. Mi público objetivo es [descripción]. El producto que quiero anunciar es [producto o servicio] con precio de [precio]. Ayúdame a: elegir el objetivo de campaña correcto, redactar el texto del anuncio (título, descripción y CTA), sugerir qué imagen o video usar y cómo segmentar correctamente a mi audiencia.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- ESCALA 6 -->
@@ -993,7 +1096,10 @@ Quiero mejorar mis anuncios en [Facebook Ads / Instagram Ads] para mi negocio de
 Actúa como consultora de negocios digitales para emprendedoras. Tengo un negocio de [tipo de negocio] llamado [nombre]. Llevo [tiempo] en el mercado. Mis retos actuales son [descripción de retos]. Mis fortalezas son [descripción]. Quiero crecer en [área: ventas / seguidores / clientes nuevos / reconocimiento de marca]. Diseña mi estrategia de crecimiento para el próximo mes con: objetivos específicos, acciones semanales, herramientas de IA que puedo usar y cómo medir si estoy avanzando.
     </div>
     <p class="card-note">✏️ Ajusta este prompt con los datos de tu negocio.</p>
-    <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar prompt</button>
+    <div class="card-actions">
+      <button class="copy-btn" onclick="copyPrompt(this)">📋 Copiar</button>
+      <button class="chatgpt-btn" onclick="openChatGPT(this)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/openai.svg" alt="" class="gpt-icon"/>Usar en ChatGPT</button>
+    </div>
   </article>
 
   <!-- Estado vacío -->
@@ -1108,7 +1214,6 @@ Actúa como consultora de negocios digitales para emprendedoras. Tengo un negoci
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(promptText).then(() => showCopied(btn));
     } else {
-      // Fallback para móviles que no soporten clipboard API
       const ta = document.createElement('textarea');
       ta.value = promptText;
       ta.style.position = 'fixed';
@@ -1122,12 +1227,39 @@ Actúa como consultora de negocios digitales para emprendedoras. Tengo un negoci
   }
 
   function showCopied(btn) {
+    const original = btn.innerHTML;
     btn.classList.add('copied');
     btn.textContent = '✅ ¡Copiado!';
     setTimeout(() => {
       btn.classList.remove('copied');
-      btn.innerHTML = '📋 Copiar prompt';
+      btn.innerHTML = original;
     }, 2200);
+  }
+
+  /* ── Abrir en ChatGPT ── */
+  function openChatGPT(btn) {
+    const promptText = btn.closest('.prompt-card').querySelector('.prompt-text').innerText.trim();
+
+    // Copiar al portapapeles también
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(promptText).catch(() => {});
+    }
+
+    // Construir URL de ChatGPT con el prompt como mensaje inicial
+    const encoded = encodeURIComponent(promptText);
+    const chatGPTUrl = 'https://chatgpt.com/?q=' + encoded;
+
+    // Abrir en nueva pestaña
+    window.open(chatGPTUrl, '_blank');
+
+    // Feedback visual en el botón
+    const original = btn.innerHTML;
+    btn.style.background = '#059669';
+    btn.innerHTML = '✅ Abriendo ChatGPT...';
+    setTimeout(() => {
+      btn.style.background = '';
+      btn.innerHTML = original;
+    }, 2500);
   }
 
   /* ── Scroll to top ── */
